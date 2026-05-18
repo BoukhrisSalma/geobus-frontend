@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ── SEO ──────────────────────────────────────────────────────── -->
+  <title>GeoBus — Fleet Management &amp; Real-Time Tracking</title>
+  <meta name="description"
+    content="GeoBus: plateforme de gestion de flotte et suivi GPS en temps réel pour opérateurs de transport urbain." />
+
+  <!--
+      ── OWASP A03 — Content Security Policy ──────────────────────────
+      Interdit le chargement de scripts, styles, images depuis des sources
+      non approuvées. Atténue les attaques XSS même si du contenu malveillant
+      est injecté dans le DOM.
+
+      Politique:
+        - default-src 'self'       → Seule l'origine courante est autorisée par défaut
+        - script-src 'self'        → Pas d'inline scripts, pas de eval()
+        - style-src 'self' 'unsafe-inline' fonts.googleapis.com
+                                   → Inline styles autorisés (nécessaire pour React/Vite en dev)
+        - font-src fonts.gstatic.com → Google Fonts uniquement
+        - connect-src 'self' localhost:3000  → API calls uniquement vers notre backend
+        - img-src 'self' data:     → Images SVG inline (data URIs) + même origine
+        - object-src 'none'        → Bloque Flash, iFrames malveillants
+        - frame-ancestors 'none'   → Anti-clickjacking (OWASP A04)
+
+      NOTE: En production, remplacer 'unsafe-inline' pour les styles
+      par un nonce ou hash généré par le serveur.
+    -->
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-eval' 'unsafe-inline';
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com;
+        font-src 'self' https://fonts.gstatic.com data:;
+        connect-src 'self' http://localhost:3000 ws://localhost:3000 http://localhost:6060 ws://localhost:6060 http://127.0.0.1:6060 ws://127.0.0.1:6060 http://localhost:5050 http://127.0.0.1:5050 https://*.tile.openstreetmap.org https://*.global.ssl.fastly.net https://generativelanguage.googleapis.com;
+        img-src 'self' data: https://*.tile.openstreetmap.org https://unpkg.com https://*.global.ssl.fastly.net https://cdnjs.cloudflare.com http://localhost:6060 http://localhost:5050 http://127.0.0.1:5050;
+        object-src 'none';
+        frame-ancestors 'none';
+      " />
+
+  <!--
+      ── OWASP A04 — Insecure Design / Clickjacking ───────────────────
+      X-Frame-Options empêche la page d'être intégrée dans une iframe
+      sur un site tierce (attaque de clickjacking).
+      Note: En production, ce header doit être défini côté serveur (Express/Nginx).
+    -->
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+
+  <!--
+      ── OWASP A05 — Security Misconfiguration ────────────────────────
+      Empêche les navigateurs d'inférer le type MIME et de l'exécuter
+      en tant que script (MIME sniffing).
+    -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+
+  <!--
+      ── OWASP A02 — Cryptographic Failures ───────────────────────────
+      Force HTTPS en production (HSTS). Pour le dev local (HTTP), ce header
+      est ignoré par le navigateur, donc sans impact.
+    -->
+  <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains" />
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

@@ -1,0 +1,4 @@
+/* CSS reset for the main App container to allow full-screen layouts */
+#root {
+  width: 100%;
+}
